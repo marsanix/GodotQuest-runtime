@@ -2,7 +2,7 @@
 
 Runtime **Godot 4.7.2 WebAssembly** untuk [GodotQuest](https://godotquest.marsanix.web.id), disajikan di origin terpisah:
 
-**https://runtime.godotquest.marsanix.web.id**
+**https://godotquest-runtime.marsanix.web.id**
 
 Repo ini hanya berisi artefak runtime. Aplikasi utama—landing, dashboard, pelajaran, simulator, dan demo canvas—tidak ada di sini.
 
@@ -37,8 +37,8 @@ Kode user tidak dapat membaca DOM atau `localStorage` aplikasi karena berbeda or
 
 1. Push repo ini ke `https://github.com/marsanix/GodotQuest-runtime`.
 2. **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
-3. Custom domain: `runtime.godotquest.marsanix.web.id`.
-4. Di Cloudflare, buat CNAME `runtime` → `marsanix.github.io` dengan proxy **DNS only** sampai sertifikat HTTPS GitHub aktif. Ikuti verifikasi TXT jika GitHub memintanya.
+3. Custom domain: `godotquest-runtime.marsanix.web.id`.
+4. Di Cloudflare, buat CNAME `godotquest-runtime` → `marsanix.github.io` dengan proxy **DNS only** sampai sertifikat HTTPS GitHub aktif. Ikuti verifikasi TXT jika GitHub memintanya.
 5. Aktifkan **Enforce HTTPS** setelah sertifikat terbit.
 6. Setelah sertifikat aktif, proxy Cloudflare boleh diaktifkan (orange cloud) agar Transform Rules bisa menambahkan header.
 
@@ -66,9 +66,9 @@ Disarankan juga memblokir `/godot-runner/*` di origin app lewat Cloudflare WAF, 
 ## Verifikasi
 
 ```bash
-curl -I https://runtime.godotquest.marsanix.web.id/godot-runner/host.html
-curl -I https://runtime.godotquest.marsanix.web.id/godot-runner/build/index.wasm
-curl -I https://runtime.godotquest.marsanix.web.id/godot-runner/build/index.pck
+curl -I https://godotquest-runtime.marsanix.web.id/godot-runner/host.html
+curl -I https://godotquest-runtime.marsanix.web.id/godot-runner/build/index.wasm
+curl -I https://godotquest-runtime.marsanix.web.id/godot-runner/build/index.pck
 ```
 
 Harapan: status `200`, wasm `application/wasm`, pck `application/octet-stream`.
